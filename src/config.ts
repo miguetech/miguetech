@@ -6,9 +6,8 @@ export const site = {
   url: "https://miguetech.vercel.app",
   name: "Miguetech",
   author: "Miguel Hernández",
-  email: "miguelmaster1803@gmail.com",
+  email: "miguetech.dev@gmail.com",
   github: "https://github.com/miguetech",
   githubUsername: "miguetech",
-  // Set this to your public LinkedIn URL to render the button in Contact.
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/miguetech/",
 } as const;
