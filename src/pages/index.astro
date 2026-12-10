@@ -1,3 +1,27 @@
 ---
+// Fallback for static hosts without edge redirects (e.g. `astro preview`).
+// Vercel serves a 301 for "/" to "/es/" via vercel.json.
+import { site } from "../config";
+
+const target = "/es/";
+const canonical = new URL(target, site.url).href;
 ---
-<meta http-equiv="refresh" content="0;url=/es/" />
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <title>Miguetech · Redirigiendo…</title>
+    <script is:inline define:vars={{ target }}>
+      location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p>
+      Redirigiendo a <a href="/es/">/es/</a>…
+    </p>
+  </body>
+</html>

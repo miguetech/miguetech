@@ -2,59 +2,87 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-montserrat: 'Montserrat', sans-serif;
-  
-  /* Retain original colors for specific uses if needed, but rely on semantics */
-  --color-electric-blue: #00FFFF;
-  --color-deep-blue: #00008B;
-}
-
+/*
+ * Design tokens.
+ * Raw values live on :root so they can change with the theme; the
+ * `@theme inline` block below turns them into Tailwind utilities
+ * (bg-canvas, text-ink, border-line, ...).
+ */
 :root {
-  /* Light Mode Palette */
-  --color-bg-main: #f8fafc; /* Slate 50 */
-  --color-bg-card: #ffffff;
-  --color-text-main: #0f172a; /* Slate 900 */
-  --color-text-muted: #475569; /* Slate 600 */
-  
-  --color-accent: #0066CC; /* Strong Blue for light mode */
-  --color-accent-hover: #004C99;
-  
-  --color-border: #e2e8f0; /* Slate 200 */
+  color-scheme: light;
+
+  --canvas: #f8fafc; /* Slate 50 */
+  --surface: #ffffff;
+  --ink: #0f172a; /* Slate 900 */
+  --muted: #475569; /* Slate 600 */
+  --accent: #0055b3; /* AA contrast on light backgrounds */
+  --accent-hover: #00408a;
+  --accent-contrast: #ffffff;
+  --line: #e2e8f0; /* Slate 200 */
 }
 
 :root.dark {
-  /* Dark Mode Palette */
-  --color-bg-main: #111827; /* Gray 900 */
-  --color-bg-card: #1f2937; /* Gray 800 */
-  --color-text-main: #ffffff;
-  --color-text-muted: #9ca3af; /* Gray 400 */
-  
-  --color-accent: #00FFFF; /* Electric Blue for dark mode */
-  --color-accent-hover: #00CCCC;
-  
-  --color-border: #374151; /* Gray 700 */
+  color-scheme: dark;
+
+  --canvas: #0b1120;
+  --surface: #111827; /* Gray 900 */
+  --ink: #f9fafb;
+  --muted: #9ca3af; /* Gray 400 */
+  --accent: #00e5ff; /* Electric blue, AA on dark */
+  --accent-hover: #67f3ff;
+  --accent-contrast: #04121a;
+  --line: #374151; /* Gray 700 */
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-line: var(--line);
+
+  /* --font-montserrat is injected by <Font /> from the Astro Fonts API. */
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* fixed navbar offset */
+  }
+
   body {
-    background-color: var(--color-bg-main);
-    color: var(--color-text-main);
-    font-family: var(--font-montserrat);
-    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 300ms;
+    @apply bg-canvas text-ink font-sans antialiased;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--canvas);
   }
 }
 
-@layer utilities {
-    .text-accent {
-        color: var(--color-accent);
-    }
-    .bg-accent {
-        background-color: var(--color-accent);
-    }
-    .border-accent {
-        border-color: var(--color-accent);
-    }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

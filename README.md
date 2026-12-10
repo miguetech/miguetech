@@ -1,43 +1,90 @@
-# Astro Starter Kit: Minimal
+# Miguetech · Portfolio
+
+Portfolio personal de **Miguel Hernández (Miguetech)**, desarrollador Full Stack. Sitio estático bilingüe (Español / English) construido con Astro y Tailwind CSS, desplegado en Vercel.
+
+## Stack
+
+| Tecnología   | Versión            |
+| ------------ | ------------------ |
+| Astro        | 7.x                |
+| Tailwind CSS | 4.x                |
+| TypeScript   | 6.x                |
+| Vite         | 8.x                |
+| pnpm         | 11.x               |
+| Node.js      | ≥ 22.23.4          |
+| Adapter      | `@astrojs/vercel`  |
+| Sitemap      | `@astrojs/sitemap` |
+
+## Requisitos
+
+- Node.js 22.23.4 o superior (`.nvmrc` apunta a 24).
+- pnpm 11 o superior (`corepack enable` es la forma recomendada de instalarlo).
+
+## Comandos
 
 ```sh
-npm create astro@latest -- --template minimal
+pnpm install      # instala dependencias
+pnpm dev          # servidor de desarrollo en http://localhost:4321
+pnpm build        # build de producción en ./dist
+pnpm preview      # previsualiza el build
+pnpm check        # type-check con astro check
+pnpm format       # formatea el código con Prettier
+pnpm format:check # verifica el formato sin escribir
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura
 
 ```text
 /
-├── public/
+├── public/                 # assets estáticos (favicon, robots.txt)
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── assets/             # imágenes optimizadas por astro:assets
+│   ├── components/         # Navbar, Hero, Projects, Contact, Footer...
+│   ├── data/projects.ts    # proyectos de respaldo (fallback)
+│   ├── i18n/               # textos y utilidades de internacionalización
+│   ├── layouts/Layout.astro# <head>, SEO, fuentes y tema
+│   ├── lib/github.ts       # carga de repos desde la API de GitHub
+│   ├── pages/
+│   │   ├── es/index.astro  # versión en español
+│   │   ├── en/index.astro  # versión en inglés
+│   │   └── 404.astro
+│   ├── styles/global.css   # tokens de diseño y Tailwind
+│   ├── config.ts           # datos personales y enlaces
+│   └── env.d.ts
+├── astro.config.mjs
+└── vercel.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Rutas e idioma
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `/es/` → Español (idioma por defecto).
+- `/en/` → English.
+- `/` → redirección a `/es/`.
+- Cada página incluye `hreflang`, canonical, Open Graph y JSON-LD.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Configuración
 
-## 🧞 Commands
+- **Datos personales**: edita `src/config.ts` (nombre, email, GitHub, LinkedIn).
+- **Textos**: `src/i18n/ui.ts`.
+- **Proyectos**: la selección y los textos viven en `src/data/projects.ts`. En tiempo de build se consultan los metadatos de GitHub (estrellas y demo), pero esa llamada nunca cambia qué proyectos se muestran ni rompe el build.
 
-All commands are run from the root of the project, from a terminal:
+### Variables de entorno
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Crea un `.env` a partir de `.env.example`:
 
-## 👀 Want to learn more?
+```sh
+GITHUB_TOKEN=ghp_xxx
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+El token es opcional: solo se usa para enriquecer los metadatos de los proyectos y evitar el límite de 60 peticiones/hora de la API de GitHub en CI. Nunca se expone al cliente.
+
+## Despliegue
+
+El proyecto está preparado para Vercel mediante `@astrojs/vercel`. `vercel.json` fuerza el uso de pnpm y del comando de build de Astro. Cualquier push a `main` puede desplegarse automáticamente desde el panel de Vercel.
+
+## Notas de rendimiento y accesibilidad
+
+- Fuentes autohospedadas y precargadas con la API de Fonts de Astro (sin peticiones a Google Fonts en runtime).
+- Imágenes optimizadas en build con Sharp y `astro:assets` (`srcset`, dimensiones explícitas).
+- Tema claro/oscuro sin parpadeo (script inline en `<head>`) y respeto por `prefers-reduced-motion`.
+- Enlaces con foco visible, navegación por teclado y etiquetas ARIA.

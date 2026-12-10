@@ -1,21 +1,30 @@
 ---
-import { languages } from '../i18n/ui';
-import { getLangFromUrl } from '../i18n/utils';
+import { languages } from "../i18n/ui";
+import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/utils";
+import type { Lang } from "../i18n/utils";
 
-const lang = getLangFromUrl(Astro.url);
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+const entries = Object.entries(languages) as [Lang, string][];
 ---
-<div class="flex gap-2">
-  {Object.entries(languages).map(([code, label]) => (
-    <a
-      href={`/${code === 'es' ? '' : code}`}
-      class:list={[
-        "px-2 py-1 text-xs rounded font-bold transition-all",
-        lang === code
-          ? "bg-electric-blue text-gray-900"
-          : "text-gray-400 hover:text-white"
-      ]}
-    >
-      {code.toUpperCase()}
-    </a>
-  ))}
+
+<div class="flex gap-1" role="group" aria-label={t("language.label")}>
+  {entries.map(([code, label]) => {
+    const active = currentLang === code;
+    return (
+      <a
+        href={getLocalizedPath(Astro.url, code)}
+        hreflang={code}
+        lang={code}
+        aria-label={label}
+        aria-current={active ? "page" : undefined}
+        class:list={[
+          "rounded px-2 py-1 text-xs font-bold uppercase transition-colors",
+          active ? "bg-accent text-accent-contrast" : "text-muted hover:text-accent",
+        ]}
+      >
+        {code}
+      </a>
+    );
+  })}
 </div>

@@ -1,18 +1,19 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Navbar from '../../components/Navbar.astro';
-import Hero from '../../components/Hero.astro';
-import Projects from '../../components/Projects.astro';
-import Contact from '../../components/Contact.astro';
-import Footer from '../../components/Footer.astro';
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Hero from "../../components/Hero.astro";
+import Projects from "../../components/Projects.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+import { ui } from "../../i18n/ui";
 ---
 
-<Layout title="Miguel Hernández - Desarrollador Full Stack">
-    <Navbar />
-	<main>
-		<Hero />
-		<Projects />
-		<Contact />
-	</main>
-    <Footer />
+<Layout title={ui.en["meta.title"]} description={ui.en["meta.description"]}>
+  <Navbar />
+  <main id="main" tabindex="-1">
+    <Hero />
+    <Projects />
+    <Contact />
+  </main>
+  <Footer />
 </Layout>
